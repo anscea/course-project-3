@@ -1,0 +1,36 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 6%;
+}
+
+aside {
+  width: auto;
+  font-size: inherit;
+}
+
+#phrases { columns: 1; }
+#phrases > li { padding: 10px 16px; list-style-position: inside; }
+#phrases ul { list-style: disc; margin-left: 20px; }
+#phrases ul li { margin: 0; }
+
+.class1 { background: #e7f1ed; }
+.class2 { background: #f9e8e5; }
+.bold { font-weight: bold; }
+
+
+button {
+  padding: 7px 16px;
+  margin: 4px 6px 0 0;
+  border: 1px solid #9b302b;
+  border-radius: 4px;
+  background: white;
+  color: #9b302b;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #9b302b;
+  color: white;
+}

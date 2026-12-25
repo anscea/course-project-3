@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Практическая работа № 4. DOM</title>
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../../index.html"><span class="logo"></span>Японский для всех</a>
+      <nav>
+        <a href="../../index.html">Главная</a>
+        <a href="../index.html" class="active">Практические работы</a>
+        <a href="../../course/index.html">Курсовая работа</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <a href="../index.html">← Все практические работы</a>
+    <h1>Задание 4. DOM</h1>
+    <div class="layout">
+      <section>
+        <h2>Вариант 3. Многоуровневый список</h2>
+        <p>«Создать» - добавит в список случайную латинскую фрразу с переводом.</p>
+        <p>«Перекрасить» - выделит жирным шрифтом чётные пункты списка.</p>
+        <button type="button" id="create">Создать</button>
+        <button type="button" id="recolor">Перекрасить</button>
+      </section>
+      <aside>
+        <h2>Латинские выражения</h2>
+        <ol id="phrases" aria-live="polite"></ol>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Практическая работа гр. з5130903/40301 Кизин Д.В.</span>
+      <a href="#">Наверх ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

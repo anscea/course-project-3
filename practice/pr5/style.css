@@ -1,0 +1,90 @@
+.tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.tools h2 { margin: 0 auto 0 0; }
+button {
+  padding: 9px 15px;
+  border: 1px solid #9b302b;
+  background: #9b302b;
+  color: white;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover { background: #78221e; }
+
+.puzzle {
+  display: grid;
+  grid-template-columns: 76% 22%;
+  gap: 2%;
+}
+.sample {
+  border-top: 2px solid #ae3530;
+  padding-top: 10px;
+  text-align: center;
+  font-size: clamp(13px, 2vw, 17px);
+}
+#preview { position: relative; width: 286px; height: 700px; margin: 20px auto 0; }
+#preview img { position: absolute; }
+
+#field {
+  position: relative;
+  overflow: hidden;
+  background: #f6f5f2;
+  border: 1px solid #dadad7;
+  user-select: none;
+}
+#board {
+  position: absolute;
+  transform-origin: top left;
+}
+.part, .animal {
+  position: absolute;
+  cursor: grab;
+  touch-action: none;
+}
+.part { pointer-events: none; }
+.part img { display: block; }
+
+.part::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+
+.animal {
+  width: 286px;
+  height: 700px;
+  animation: sway 0.95s .2s ease-in-out;
+}
+.animal .part { transition: left .2s, top .2s; }
+@keyframes sway {
+  25% { transform: rotate(-5deg); }
+  55% { transform: rotate(5deg); }
+  80% { transform: rotate(-2deg); }
+}
+#message {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #325a46;
+  color: white;
+  padding: 6px 15px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#message:empty { display: none; }
+@media (max-width: 480px) {
+  button { padding: 9px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animal { animation: none; }
+  .animal .part { transition: none; }
+}

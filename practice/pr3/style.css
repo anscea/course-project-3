@@ -1,0 +1,89 @@
+.scene:focus-visible {
+    outline: 2px solid green;
+}
+
+.scene {
+    display: flex;
+    align-items: flex-end;
+    width: 200px;
+    height: 200px;
+    padding: 0 10px 10px;
+    box-sizing: border-box;
+    border: none;
+    background: white;
+    color: green;
+    font: bold 16px Arial, sans-serif;
+    cursor: pointer;
+}
+
+.prince, .guest {
+    width: 90px;
+    height: 180px;
+}
+
+.prince {
+    object-fit: cover;
+    object-position: left;
+}
+
+.guest {
+    position: relative;
+    text-align: center;
+    visibility: hidden;
+}
+
+.guest img {
+    pointer-events: none;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 180px;
+}
+
+.frog {
+    transform: translateX(25px);
+    opacity: 0;
+    transition: transform 1s, opacity 1s;
+}
+
+.answer, .princess {
+    display: none;
+}
+
+.scene:hover .guest,
+.scene:active .guest {
+    visibility: visible;
+}
+
+.scene:hover .frog {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.scene:active .question, .scene:active .frog {
+    display: none;
+}
+
+.scene:active .answer {
+    display: block;
+    font-size: 13px;
+}
+
+.scene:active .princess {
+    display: block;
+    transform-origin: 75% bottom;
+    animation: grow 0.7s;
+}
+
+@keyframes grow {
+    from { transform: scale(0.4); }
+    to { transform: scale(1); }
+}
+
+.scene:active {
+    animation: turn 0.7s;
+}
+
+@keyframes turn {
+    50% { transform: rotate(15deg); }
+}
