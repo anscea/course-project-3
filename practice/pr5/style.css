@@ -48,15 +48,7 @@ button:hover { background: #78221e; }
   cursor: grab;
   touch-action: none;
 }
-.part { pointer-events: none; }
 .part img { display: block; }
-
-.part::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: auto;
-}
 
 .animal {
   width: 286px;
