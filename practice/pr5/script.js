@@ -3,9 +3,8 @@ const board = document.querySelector('#board');
 const message = document.querySelector('#message');
 const preview = document.querySelector('#preview');
 
-// Координаты левого верхнего угла
 const parts = [
-    { name: 'tree', left: 0, top: 0 },
+    { name: 'tree', left: 0, top: 0 }, // левый верхний угол
     { name: 'tail', left: 226, top: 307 },
     { name: 'body', left: 88, top: 129 },
     { name: 'legs', left: 102, top: 241 },
@@ -34,7 +33,6 @@ for (const part of parts) {
     preview.append(copy);
 }
 
-// Храним положение центра, чтобы при повороте деталь оставалась на месте.
 function place(part, x, y) {
     const sideways = part.angle % 180 !== 0;
     const halfWidth = (sideways ? part.h : part.w) / 2;
@@ -64,8 +62,8 @@ function shuffle() {
     animal = null;
     message.textContent = '';
     board.replaceChildren(...parts.map(part => part.el));
-    // Длинные детали по краям, остальные в четырёх свободных ячейках.
-    const rows = Math.random() < 0.5 ? [140, 860] : [860, 140];
+    
+    const rows = Math.random() < 0.5 ? [140, 860] : [860, 140]; // длинные детали по краям, остальные в четырёх свободных ячейках.
     const cells = [[0.27, 370], [0.73, 370], [0.27, 630], [0.73, 630]];
     for (const part of parts) {
         if (part.h > 300) {
@@ -83,7 +81,6 @@ function shuffle() {
 function checkWin() {
     if (animal || parts.some(part => part.angle !== 0)) return;
 
-    // у собранных деталей одинаковое смещение относительно образца
     const dx = parts.map(part => part.x - part.w / 2 - part.left);
     const dy = parts.map(part => part.y - part.h / 2 - part.top);
     const tolerance = 15;
@@ -101,7 +98,7 @@ function checkWin() {
         part.el.style.left = part.x - part.w / 2 - animal.x + animal.w / 2 + 'px';
         part.el.style.top = part.y - part.h / 2 - animal.y + animal.h / 2 + 'px';
     }
-    // сначала показываем прежние позиции внутри группы, затем выравниваем детали
+    
     group.getBoundingClientRect();
     for (const part of parts) {
         part.el.style.left = part.left + 'px';

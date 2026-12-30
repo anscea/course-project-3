@@ -40,11 +40,13 @@ header a, aside a {
   display: flex;
   align-items: center;
   gap: 12px;
-  font: bold 26px Georgia, serif;
+  font: bold clamp(17px, 5.5vw, 26px) Georgia, serif;
+  white-space: nowrap;
 }
 
 .logo {
   position: relative;
+  flex-shrink: 0;
   width: 30px;
   height: 36px;
   border: 2px solid #24272c;
@@ -67,20 +69,27 @@ header a, aside a {
 }
 
 .logo::after {
+  left: 0;
   bottom: 4px;
   width: 100%;
   border-top: 2px solid;
 }
 
+#menu-toggle, .burger { display: none; }
 nav { display: flex; gap: 30px; font-size: 16px; }
 .active, a:hover { color: #b42d27; text-decoration: underline; }
 
-main { flex: 1; padding: 42px 0 65px; }
-h1, h2 { font-family: Georgia, serif; line-height: 1.14; }
+main { flex: 1; padding: clamp(24px, 4vw, 42px) 0 clamp(26px, 6vw, 65px); }
+h1, h2 {
+  font-family: Georgia, serif;
+  line-height: 1.14;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
 h1 {
   max-width: 820px;
-  margin: 0 0 40px;
-  font-size: clamp(34px, 4.6vw, 54px);
+  margin: 0 0 clamp(24px, 3.5vw, 40px);
+  font-size: clamp(24px, 17px + 3vw, 54px);
   letter-spacing: -0.025em;
 }
 
@@ -105,21 +114,23 @@ section {
   padding: 20px 0 18px;
 }
 
-h2 { font-size: 30px; margin: 0 0 18px; }
+h2 { font-size: clamp(22px, 19px + 1vw, 30px); margin: 0 0 18px; }
 p { margin: 0 0 16px; }
 
 figure {
   float: right;
-  width: 30%;
-  max-width: 235px;
+  width: clamp(180px, 150px + 12vw, 340px);
+  max-width: 100%;
   margin: 5px 0 16px 26px;
 }
 
-.small { max-width: 175px; }
+.small { width: clamp(145px, 120px + 9vw, 250px); }
 .scripts {
+  clear: both;
   display: flex;
   gap: 3%;
-  margin: 22px 0;
+  max-width: calc(160px + 45vw);
+  margin: 22px auto;
 }
 .scripts figure {
   width: 31.33%;
@@ -127,7 +138,7 @@ figure {
   margin: 0;
   text-align: center;
 }
-figure img { width: 100%; display: block; }
+figure img { width: 100%; height: auto; display: block; }
 figcaption { font-size: 14px; color: #60636a; line-height: 1.4; margin-top: 8px; }
 .card {
   background: #f6f5f2;
@@ -146,11 +157,12 @@ footer .wrap { gap: 16px; }
 footer a { white-space: nowrap; }
 footer {
   border-top: 1px solid #dadad7;
-  font-size: 15px;
+  font-size: clamp(13px, 12px + 0.4vw, 15px);
   color: #54575c;
 }
 
 @media (max-width: 900px) {
+  header .wrap { flex-direction: column; gap: 14px; }
   .layout { display: block; }
   aside, article { width: 100%; }
   ol { columns: 2; }
@@ -158,17 +170,59 @@ footer {
 }
 
 @media (max-width: 740px) {
-  header .wrap, footer .wrap { flex-direction: column; gap: 16px; text-align: center; }
-  nav { justify-content: center; flex-wrap: wrap; gap: 6px 15px; font-size: 14px; }
-  main { padding: 26px 0; }
-  h1 { margin-bottom: 24px; font-size: clamp(28px, 7vw, 36px); }
-  h2 { font-size: 25px; }
-  figure { width: 40%; }
+  header .wrap {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 12px 0;
+  }
+  .brand { gap: 8px; }
+
+  /* Флажок остаётся доступным с клавиатуры */
+  #menu-toggle {
+    display: block;
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+  }
+  .burger span, .burger::before, .burger::after {
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background: currentColor;
+  }
+  .burger::before { content: ""; transform: translateY(-7px); }
+  .burger::after { content: ""; transform: translateY(7px); }
+  #menu-toggle:focus-visible + .burger { outline: 2px solid #9b302b; }
+  #menu-toggle:checked + .burger span { display: none; }
+  #menu-toggle:checked + .burger::before { transform: rotate(45deg); }
+  #menu-toggle:checked + .burger::after { transform: rotate(-45deg); }
+
+  nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 12px;
+  }
+  nav a { padding: 10px 0; border-top: 1px solid #dadad7; }
+  #menu-toggle:checked ~ nav { display: flex; }
+}
+
+@media (max-width: 620px) {
+  footer .wrap { flex-direction: column; text-align: center; }
+  figure { float: none; margin: 16px auto; }
 }
 
 @media (max-width: 520px) {
   .card strong { display: block; }
   ol { columns: 1; }
-  figure { float: none; margin: 16px auto; width: 85%; }
-  footer { font-size: 13px; }
 }

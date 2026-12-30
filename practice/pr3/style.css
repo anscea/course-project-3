@@ -7,8 +7,7 @@
     align-items: flex-end;
     width: 200px;
     height: 200px;
-    padding: 0 10px 10px;
-    box-sizing: border-box;
+    padding: 0;
     border: none;
     background: white;
     color: green;
@@ -17,8 +16,8 @@
 }
 
 .prince, .guest {
-    width: 90px;
-    height: 180px;
+    width: 50%;
+    height: 100%;
 }
 
 .prince {
@@ -37,7 +36,7 @@
     position: absolute;
     bottom: 0;
     right: 0;
-    width: 180px;
+    width: 200%;
 }
 
 .frog {

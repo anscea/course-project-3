@@ -18,6 +18,10 @@ aside {
 .class2 { background: #f9e8e5; }
 .bold { font-weight: bold; }
 
+@media (max-width: 740px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
 
 button {
   padding: 7px 16px;
